@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - arena/99c897db-beikao
+      - main
   workflow_dispatch:
 
 permissions:
