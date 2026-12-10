@@ -18,7 +18,6 @@ import type { TamerStepReview } from '../../schema/stepReview'
 
 interface Props {
   level: TamerRuntimeLevel
-  onExit: () => void
   onHome: () => void
   onReplay: () => void
   nextLevelId?: string
@@ -28,7 +27,6 @@ interface Props {
 
 export default function TamerEngine({
   level,
-  onExit,
   onHome,
   onReplay,
   nextLevelId,
@@ -170,13 +168,6 @@ export default function TamerEngine({
     <div data-engine="tamer" className="mx-auto w-full max-w-3xl px-4 pb-16">
       {/* 顶部状态栏 */}
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={onExit}
-          className="rounded-lg border border-line px-3 py-1.5 text-sm text-slate-600 transition hover:bg-panel-2 hover:text-slate-900"
-        >
-          ← {t.back}
-        </button>
         <span className="rounded-lg border border-tamer/40 bg-tamer/5 px-3 py-1.5 font-mono text-xs font-semibold tracking-widest text-tamer">
           {isTutorial ? t.modeTutorial : t.modeBoss}
         </span>

@@ -4,6 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { getLevelById, getLevelsByChapter } from '../content/levelIndex'
 import { CHAPTERS } from '../content/chapters'
 import { useSettingsStore } from '../store/settingsStore'
+import PageHeader from '../components/PageHeader'
 import XrayEngine from '../engines/xray/XrayEngine'
 import type {
   CourtroomLevelData,
@@ -197,8 +198,25 @@ export default function LevelPage() {
 
   if (!def || !runtime) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-slate-400">
-        {locale === 'zh' ? '关卡不存在' : 'Level not found'}
+      <div className="min-h-screen bg-abyss">
+        <PageHeader
+          backLabel={locale === 'zh' ? '练习路线' : 'Practice route'}
+          onBack={() => navigate('/')}
+        />
+        <main id="main-content" className="mx-auto flex max-w-3xl flex-col items-center px-4 py-20 text-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-amber-400/50 bg-amber-50 text-xl text-amber-700" aria-hidden="true">?</span>
+          <h1 className="mt-5 text-xl font-bold text-slate-900">{locale === 'zh' ? '找不到这个练习' : 'This exercise could not be found'}</h1>
+          <p className="mt-2 max-w-md text-sm leading-6 text-slate-500">
+            {locale === 'zh' ? '练习链接可能已经失效。回到路线，选择一个可用的练习。' : 'This exercise link may have expired. Return to the route and choose an available exercise.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="mt-6 rounded-xl bg-gold px-5 py-2.5 text-sm font-bold text-white shadow-[0_5px_16px_rgba(217,154,30,0.2)] transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+          >
+            {locale === 'zh' ? '回到练习路线' : 'Back to practice route'} →
+          </button>
+        </main>
       </div>
     )
   }
@@ -211,7 +229,6 @@ export default function LevelPage() {
 
   const sharedProps = {
     chapterTitle,
-    onExit: () => navigate(`/chapter/${def.meta.chapter}`),
     onHome: () => navigate('/'),
     nextLevelId: next?.meta.levelId,
     onNext: () => next && navigate(`/level/${next.meta.levelId}`),
@@ -231,23 +248,16 @@ export default function LevelPage() {
   const fallback = fallbackText[def.meta.engine] ?? 'Loading…'
 
   return (
-    <div className="min-h-screen bg-abyss pt-8">
+    <div className="min-h-screen bg-abyss">
       {/* 顶栏：保留路线位置和语言切换，避免进入练习后迷路。 */}
-      <header className="mx-auto mb-6 flex max-w-3xl items-center justify-between gap-3 px-4">
-        <button
-          type="button"
-          onClick={() => navigate('/')}
-          className="rounded-lg border border-line px-3 py-2 text-sm text-slate-600 transition hover:bg-panel-2 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-amber-500"
-        >
-          ← {locale === 'zh' ? '练习路线' : 'Practice route'}
-        </button>
-        <span className="hidden text-xs text-slate-500 sm:inline">
-          {chapterTitle}
-        </span>
-        <LangSwitch />
-      </header>
+      <PageHeader
+        backLabel={locale === 'zh' ? '本章练习' : 'Chapter exercises'}
+        onBack={() => navigate(`/chapter/${def.meta.chapter}`)}
+        title={chapterTitle}
+      />
 
-      {def.meta.engine === 'courtroom' ? (
+      <main id="main-content" className="pt-5" aria-label={locale === 'zh' ? '练习内容' : 'Practice content'}>
+        {def.meta.engine === 'courtroom' ? (
         <Suspense fallback={<LoadingFallback text={fallback} />}>
           <CourtroomEngine key={engineKey} level={runtime as CourtroomRuntimeLevel} {...sharedProps} />
         </Suspense>
@@ -266,26 +276,16 @@ export default function LevelPage() {
       ) : (
         <XrayEngine key={engineKey} level={runtime as XrayRuntimeLevel} {...sharedProps} />
       )}
+      </main>
     </div>
   )
 }
 
 function LoadingFallback({ text }: { text: string }) {
   return (
-    <div className="flex min-h-[40vh] items-center justify-center text-sm text-slate-400">{text}</div>
-  )
-}
-
-function LangSwitch() {
-  const locale = useSettingsStore((s) => s.locale)
-  const setLocale = useSettingsStore((s) => s.setLocale)
-  return (
-    <button
-      type="button"
-      onClick={() => setLocale(locale === 'zh' ? 'en' : 'zh')}
-      className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-amber-600/50 hover:text-amber-700"
-    >
-      {locale === 'zh' ? 'EN' : '中文'}
-    </button>
+    <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 px-4 text-center text-sm text-slate-500" role="status" aria-live="polite">
+      <span className="h-7 w-7 animate-spin rounded-full border-2 border-amber-200 border-t-amber-700" aria-hidden="true" />
+      <span>{text}</span>
+    </div>
   )
 }

@@ -18,7 +18,6 @@ import type { DefusalStepReview } from '../../schema/stepReview'
 
 interface Props {
   level: DefusalRuntimeLevel
-  onExit: () => void
   onHome: () => void
   onReplay: () => void
   nextLevelId?: string
@@ -28,7 +27,6 @@ interface Props {
 
 export default function DefusalEngine({
   level,
-  onExit,
   onHome,
   onReplay,
   nextLevelId,
@@ -117,13 +115,6 @@ export default function DefusalEngine({
     <div data-engine="defusal" className="mx-auto w-full max-w-3xl px-4 pb-16">
       {/* 顶部状态栏 */}
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={onExit}
-          className="rounded-lg border border-line px-3 py-1.5 text-sm text-slate-600 transition hover:bg-panel-2 hover:text-slate-900"
-        >
-          ← {t.back}
-        </button>
         <span className="rounded-lg border border-defuse/40 bg-defuse/5 px-3 py-1.5 font-mono text-xs font-semibold tracking-widest text-defuse">
           DATA · 数据检查
         </span>

@@ -25,7 +25,8 @@ export default function CalibrationSlider({ value, labels, onChange, onRelease }
         onChange={(e) => onChange(Number(e.target.value))}
         onPointerUp={() => onRelease(value)}
         onKeyUp={() => onRelease(value)}
-        className="scale-slider block w-full"
+        aria-label={`${labels[0]} – ${labels[1]}`}
+        className="scale-slider block min-h-8 w-full"
       />
     </div>
   )

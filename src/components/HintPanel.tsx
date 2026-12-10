@@ -65,23 +65,25 @@ export default function HintPanel({ hints, locale, difficulty: _difficulty, onUs
         {exhausted && <span className="basis-full text-xs text-slate-500">{label.exhausted}</span>}
       </div>
 
-      <AnimatePresence initial={false}>
-        {hints.slice(0, shown).map((hint, i) => (
-          <motion.div
-            key={`${shown}-${i}`}
-            initial={{ opacity: 0, y: -6, height: 0 }}
-            animate={{ opacity: 1, y: 0, height: 'auto' }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            className="overflow-hidden"
-          >
-            <p className="mt-2 rounded-lg border border-line bg-panel-2 px-3.5 py-2.5 text-sm leading-6 text-slate-700">
-              <span className="mr-2 font-mono text-xs text-amber-700">{i + 1}.</span>
-              {hint}
-            </p>
-          </motion.div>
-        ))}
-      </AnimatePresence>
+      <div aria-live="polite">
+        <AnimatePresence initial={false}>
+          {hints.slice(0, shown).map((hint, i) => (
+            <motion.div
+              key={`${shown}-${i}`}
+              initial={{ opacity: 0, y: -6, height: 0 }}
+              animate={{ opacity: 1, y: 0, height: 'auto' }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              className="overflow-hidden"
+            >
+              <p className="mt-2 rounded-lg border border-line bg-panel-2 px-3.5 py-2.5 text-sm leading-6 text-slate-700">
+                <span className="mr-2 font-mono text-xs text-amber-700">{i + 1}.</span>
+                {hint}
+              </p>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
     </div>
   )
 }

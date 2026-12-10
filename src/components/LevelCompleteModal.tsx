@@ -144,6 +144,7 @@ export default function LevelCompleteModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="level-complete-title"
+        aria-describedby="level-complete-subtitle"
         className="relative flex max-h-[calc(100dvh-1rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-gold/50 bg-white shadow-[0_18px_50px_rgba(120,95,45,0.22)] sm:max-h-[calc(100dvh-2rem)]"
       >
         {/* 轻量的颜色提示，不依赖闪烁或庆祝动画。 */}
@@ -170,7 +171,7 @@ export default function LevelCompleteModal({
               {completionTitle ?? t.complete}
             </h2>
           </div>
-          <p className="mt-1 text-sm text-slate-500">{completionSub ?? t.sub}</p>
+          <p id="level-complete-subtitle" className="mt-1 text-sm text-slate-500">{completionSub ?? t.sub}</p>
           <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-slate-500">
             {levelTitle}
           </p>
