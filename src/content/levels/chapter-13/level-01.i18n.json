@@ -1,0 +1,180 @@
+{
+  "zh": {
+    "scenario": "直播间里，主播高举「第三季新品」大喊：全网都在抢！权威检测报告就在这里！弹幕疯狂刷屏「不买后悔一辈子」。你刚付了定金，主播又补一句：前 100 名加赠「防辐射贴」，名额只剩 3 个——倒计时开始。你手机一震，又弹出一条：「和你观点相同的文章，点击查看」。",
+    "impulsePrompts": {
+      "ev_conformity": "全网都在买，肯定是好东西！",
+      "ev_report": "他拿出「权威检测报告」，肯定没问题！",
+      "ev_bw2": "要么信主播，要么是黑粉，没有中间地带！",
+      "ev_ego2": "我朋友用了都说好，肯定没问题！",
+      "ev_data": "他晒出了实验室数据，这下没得说了！",
+      "ev_regret": "弹幕都说「不买后悔一辈子」！",
+      "ev_scarcity": "名额只剩 3 个，倒计时开始！",
+      "ev_sunk": "你都付了定金了，退了多亏！"
+    },
+    "options": {
+      "opt_snow": "百万销量至少说明很多人愿意复购，应该能侧面反映质量",
+      "opt_ask_c1": "销量高说明营销做得好，能说明质量好吗？",
+      "opt_rhet": "大家都在买，就你聪明？",
+      "opt_seal": "先看看报告里的数值是否达到合格线，再决定要不要信",
+      "opt_ask_c5": "检测报告是谁出的？检测了哪些项目？",
+      "opt_trust_report": "盖章的报告当然是真的，别想太多",
+      "opt_accept": "我就是不信任这个主播，我就是黑粉",
+      "opt_judge_bw": "质疑某一个卖点，不等于否定整个主播或整个产品",
+      "opt_echo": "主播和质疑者都有立场，各信一半会比较客观",
+      "opt_friends": "三个朋友用了都没出问题，至少安全性应该有参考价值",
+      "opt_ask_c4": "三个朋友的体验，能代表全体用户的体验吗？",
+      "opt_band": "朋友都买了，我不买显得不合群",
+      "opt_stubborn": "数据总比口头宣传可靠，可以先按这组结果判断",
+      "opt_ask_c6": "这组数据是哪个机构做的？样本量多大？",
+      "opt_trust": "数据肯定是真的，实验室不会造假",
+      "opt_rhet2": "你确定不买真的会后悔吗？",
+      "opt_check": "「不买会后悔」——这句话有依据吗？",
+      "opt_ignore": "后悔不后悔是别人的事，不管了",
+      "opt_panic": "再不抢就没了，赶紧加钱",
+      "opt_judge_sc": "「只剩 3 个」是谁在数？这可能是制造紧迫感的套路，不是非买不可",
+      "opt_wait": "先等倒计时结束，看它是不是真的恢复原价",
+      "opt_sunk": "定金都交了，硬着头皮也要买",
+      "opt_judge_sunk": "已付的定金是过去成本，决定买不买该看东西本身值不值",
+      "opt_refund": "能退定金就退；如果不能退，继续买完至少不浪费"
+    },
+    "nearMissFeedback": {
+      "opt_snow": "销量是真线索，但你把“销量”进一步解释成“复购”和“质量”了，这两步都还缺证据。",
+      "opt_seal": "看数值比看盖章更谨慎，却默认了报告来源、检测项目和合格标准都可靠。",
+      "opt_echo": "各信一半看似中立，但立场对称不代表证据对称；客观不是机械折中。",
+      "opt_friends": "朋友体验能提示风险，却是小而自选的样本，不能估计所有用户的安全性。",
+      "opt_stubborn": "数据通常比口号可靠，但在来源、样本和方法未知时，还不能据此下结论。",
+      "opt_rhet2": "它长得像问题，却保留了“你会后悔”的预设，只是在逼对方自证。",
+      "opt_wait": "等待能检验倒计时真假，却回答不了产品是否值得买。",
+      "opt_refund": "退款条件会改变未来损失，但“买完才不浪费”仍让过去成本替产品价值背书。"
+    },
+    "eventMeta": {
+      "ev_conformity": {
+        "calm": "销量可以是一条线索，但把它解释成复购或质量仍需证据；「就你聪明」更是在用人数施压。真正要检验的是销量能否支持质量结论。",
+        "biasLabel": "从众"
+      },
+      "ev_report": {
+        "calm": "先看数值比盲信盖章更谨慎，却仍默认报告来源和检测项目可信。应先问谁出的、测了什么、按什么标准，再解释数值。",
+        "biasLabel": "跳到结论"
+      },
+      "ev_bw2": {
+        "calm": "「质疑=黑粉」是逼你站队的二元话术。真正的质疑是具体的、有理据的，和「黑粉」这种标签完全是两回事。这一题的正确项不是问句，而是一句判断。",
+        "biasLabel": "非黑即白"
+      },
+      "ev_ego2": {
+        "calm": "朋友的体验是小样本，合群压力也是从众的一种——「大家都买了」和「东西好不好」没有必然联系。",
+        "biasLabel": "自我中心"
+      },
+      "ev_data": {
+        "calm": "承认数据通常优于口头宣传是合理起点，却不能跳过来源与方法。要追问谁做的、样本多大、怎么测的。",
+        "biasLabel": "跳到结论"
+      },
+      "ev_regret": {
+        "calm": "这一题最阴：三个选项里有两个很像提问，但「你确定不买真的会后悔吗？」是伪问题——它已经替你预设了「会后悔」。只有「这句话有依据吗？」才是真把断言当断言去检验。会提问的人，也要能分辨真问题和假问题。",
+        "biasLabel": "伪问题"
+      },
+      "ev_scarcity": {
+        "calm": "等待倒计时能检验促销是否真实，却仍没回答产品值不值得买。「只剩 3 个」制造的紧迫感，和实际需求是两件事。",
+        "biasLabel": "稀缺性"
+      },
+      "ev_sunk": {
+        "calm": "能不能退款影响未来损失，却不该让已付定金替产品价值背书。决定是否继续，应比较从现在起的成本与收益。",
+        "biasLabel": "沉没成本"
+      }
+    },
+    "hints": [
+      "小心「伪问题」——它长得像提问，其实已经替你下了结论",
+      "正确项不一定是问句：把断言当作断言去检验，也是批判性思维",
+      "「权威」「稀缺」「已付定金」这些词本身不是该买的理由，来源和方法才是"
+    ],
+    "explanation": "这一关不再只有明显的对错项：每个冲动都有一个「方向合理但没问到核心」的近失误，它只会让大象小幅躁动。正确项也不固定为问句：有追问，也有判断。批判性思维不是挑出最像标准答案的话，而是比较每个问题究竟能排除哪种解释、还遗漏了什么。"
+  },
+  "en": {
+    "scenario": "In the livestream the host waves the 'Season 3 product': everyone is buying! The authoritative lab report is right here! The barrage floods with 'you'll regret not buying'. You just paid a deposit; the host adds: first 100 get a 'radiation shield' free, only 3 spots left — countdown starts. Your phone buzzes: 'articles matching your views, tap to read'.",
+    "impulsePrompts": {
+      "ev_conformity": "Everyone is buying it, so it must be good!",
+      "ev_report": "He's showing an 'authoritative test report' — it must be fine!",
+      "ev_bw2": "Either trust the host, or you're a hater — no middle ground!",
+      "ev_ego2": "My friends all love it, so it must be fine!",
+      "ev_data": "He showed lab data — there's nothing left to argue!",
+      "ev_regret": "The barrage says 'you'll regret not buying'!",
+      "ev_scarcity": "Only 3 spots left, countdown starting!",
+      "ev_sunk": "You already paid the deposit — refunding wastes it!"
+    },
+    "options": {
+      "opt_snow": "A million sales at least suggest many repeat buyers, which may reflect quality",
+      "opt_ask_c1": "High sales prove good marketing — do they prove good quality?",
+      "opt_rhet": "Everyone is buying, are you the only smart one?",
+      "opt_seal": "First check whether the reported figures pass the standard, then decide whether to trust it",
+      "opt_ask_c5": "Who issued the test report? What exactly was tested?",
+      "opt_trust_report": "A stamped report is obviously real, don't overthink",
+      "opt_accept": "I just don't trust this host, so I'm a hater",
+      "opt_judge_bw": "Questioning one claim is not rejecting the whole host or product",
+      "opt_echo": "The host and critics both have agendas, so believing half of each seems objective",
+      "opt_friends": "Three friends had no problems, so their experience should at least indicate safety",
+      "opt_ask_c4": "Can three friends' experiences represent all users?",
+      "opt_band": "All my friends bought it — I'll look left out if I don't",
+      "opt_stubborn": "Data is more reliable than sales talk, so I can provisionally follow these results",
+      "opt_ask_c6": "Which lab ran this data? How big was the sample?",
+      "opt_trust": "The data must be real — labs don't fake results",
+      "opt_rhet2": "Are you sure you won't really regret not buying it?",
+      "opt_check": "'You'll regret it' — is there any evidence behind that claim?",
+      "opt_ignore": "Whether I regret it is my own business, forget it",
+      "opt_panic": "Gone if I wait, add money now",
+      "opt_judge_sc": "Who counted 'only 3 left'? That may be a scarcity tactic, not a real reason to buy",
+      "opt_wait": "Wait for the countdown to end and see whether the price really goes back up",
+      "opt_sunk": "Deposit paid, I'll just buy it through gritted teeth",
+      "opt_judge_sunk": "The deposit is a sunk cost — whether to buy now should rest on the product's value",
+      "opt_refund": "Refund if possible; if not, completing the purchase at least avoids wasting it"
+    },
+    "nearMissFeedback": {
+      "opt_snow": "Sales are a clue, but this silently turns sales into repeat purchases and then into quality; both steps still need evidence.",
+      "opt_seal": "Reading the figures is better than trusting a stamp, but it assumes the source, tested items, and standard are all sound.",
+      "opt_echo": "Splitting belief fifty-fifty looks neutral, but equal positions do not mean equal evidence. Objectivity is not mechanical compromise.",
+      "opt_friends": "Friends’ experience can flag a risk, but it is a tiny self-selected sample and cannot estimate safety for all users.",
+      "opt_stubborn": "Data usually beats slogans, but unknown sources, samples, and methods cannot yet support the conclusion.",
+      "opt_rhet2": "It looks like a question but keeps the premise that you will regret it, forcing the other person to disprove the sales claim.",
+      "opt_wait": "Waiting can test whether the timer is genuine, but not whether the product is worth buying.",
+      "opt_refund": "Refundability changes future loss, but “finish buying so it is not wasted” still lets past cost stand in for product value."
+    },
+    "eventMeta": {
+      "ev_conformity": {
+        "calm": "Sales can be a clue, but treating them as repeat buying or quality still needs evidence; 'are you the only smart one?' is pure social pressure. Test whether sales support the quality claim.",
+        "biasLabel": "Conformity"
+      },
+      "ev_report": {
+        "calm": "Checking the figures is better than trusting a stamp, but it still assumes the source and tested items are sound. Ask who issued it, what was tested, and under which standard first.",
+        "biasLabel": "Jumping to Conclusions"
+      },
+      "ev_bw2": {
+        "calm": "'Questioning = hating' is binary rhetoric forcing you to pick a side. Real questioning is specific and reasoned, nothing like the 'hater' label. The right move here is a judgment, not a question.",
+        "biasLabel": "Black-and-White"
+      },
+      "ev_ego2": {
+        "calm": "Friends' experiences are a tiny sample, and herd pressure is conformity too — 'everyone bought it' has no necessary link to 'it's good'.",
+        "biasLabel": "Egocentrism"
+      },
+      "ev_data": {
+        "calm": "Treating data as better than sales talk is a reasonable start, but it cannot replace checking source and method — who ran it, sample size, and how it was measured.",
+        "biasLabel": "Jumping to Conclusions"
+      },
+      "ev_regret": {
+        "calm": "The trickiest one: two options look like questions, but 'are you sure you won't regret it?' is a pseudo-question — it already assumes 'you will regret'. Only 'is there evidence behind that claim?' truly tests the assertion as a claim. A good questioner also tells real questions from fake ones.",
+        "biasLabel": "Pseudo-Question"
+      },
+      "ev_scarcity": {
+        "calm": "Waiting out the timer can test whether the promotion is genuine, but not whether the product is worth buying. Manufactured urgency and actual need are separate questions.",
+        "biasLabel": "Scarcity"
+      },
+      "ev_sunk": {
+        "calm": "Refundability changes future loss, but the paid deposit cannot prove product value. Compare costs and benefits from this point forward when deciding whether to continue.",
+        "biasLabel": "Sunk Cost"
+      }
+    },
+    "hints": [
+      "Beware pseudo-questions — they look like questions but already decide the answer",
+      "The right move is not always a question: testing a claim as a claim is critical thinking too",
+      "'Authority', 'scarcity', 'deposit paid' are not reasons to buy — source and method are"
+    ],
+    "explanation": "This level no longer offers only obvious right and wrong choices: every impulse includes a near miss that sounds reasonable but misses the core test, causing only a smaller rise in rage. Correct moves also mix questions and judgments. Critical thinking means comparing what each question can actually rule out—and what it still leaves untested—not choosing the line that merely sounds most academic."
+  }
+}

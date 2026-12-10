@@ -1,0 +1,20 @@
+{
+  "levelId": "ch10-level01",
+  "chapter": 10,
+  "engine": "defusal",
+  "difficulty": 1,
+  "contributor": "MistStride",
+  "rewardTags": ["data"],
+  "chartData": [
+    { "labelRef": "bar_self_before", "value": 10 },
+    { "labelRef": "bar_self_after", "value": 30 },
+    { "labelRef": "bar_rival_before", "value": 10 },
+    { "labelRef": "bar_rival_after", "value": 29 }
+  ],
+  "yAxis": { "min": 0, "max": 35, "start": 25 },
+  "suspectSpots": [
+    { "spotId": "spot_axis", "target": { "type": "axis" }, "isTrap": true, "debunkRef": "debunk_axis" },
+    { "spotId": "spot_dummy", "target": { "type": "bar", "barIndex": 0 }, "isTrap": false }
+  ],
+  "manualRefs": ["m_axis"]
+}

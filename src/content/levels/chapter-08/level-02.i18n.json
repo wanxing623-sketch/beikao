@@ -1,0 +1,62 @@
+{
+  "zh": {
+    "caseTitle": "案件：一份「咖啡延寿」的报道",
+    "witnessName": "媒体报道的引用",
+    "testimony": "各大媒体争相报道：一项针对科技公司年轻员工的研究发现，每天喝三杯以上咖啡的人，体检指标明显更健康。研究团队表示，咖啡中的抗氧化物能延缓衰老，所以多喝咖啡可以延年益寿。至于不喝咖啡的对照组，样本太少，被排除在分析之外。",
+    "textRefs": {
+      "spot_samplebias": "一项针对科技公司年轻员工的研究",
+      "spot_corr": "咖啡中的抗氧化物能延缓衰老，所以多喝咖啡可以延年益寿",
+      "spot_control": "不喝咖啡的对照组，样本太少，被排除在分析之外",
+      "debunk_samplebias": "样本偏差：只调查年轻健康的科技公司员工，结论却推广到全体人群——样本无法代表你要下的结论。",
+      "debunk_corr": "相关≠因果：喝咖啡的人更健康，可能是他们本来生活习惯就更好，也可能方向反了——「体检更好」与「喝咖啡」的关系需要实验验证。",
+      "debunk_control": "缺乏对照：把唯一的对照组排除掉，等于自己取消了「比较」——没有对照就没有因果判断。",
+      "q_samplebias": "只研究年轻白领，结论能代表老人、病人或体力劳动者吗？",
+      "q_corr": "喝咖啡和体检更健康，谁是因谁是果？有没有第三因素？",
+      "q_control": "为什么把对照组排除？不喝咖啡的人数据如何？",
+      "q_d1": "年轻白领样本里的男女比例是否均衡？",
+      "q_d2": "志愿者每天喝的咖啡剂量是否保持一致？",
+      "q_d3": "喝咖啡者和不喝者在运动、饮食、收入与原有健康状况上是否相近？"
+    },
+    "nearMissFeedback": {
+      "q_d1": "性别均衡能改善样本内部构成，但年轻科技员工仍代表不了老人、病人和其他职业。",
+      "q_d2": "统一剂量能减少测量噪声，却不能替代不喝咖啡的对照组，也不能排除生活习惯差异。",
+      "q_d3": "比较生活方式能排查部分第三变量，但观察性比较仍不能单独证明咖啡带来了健康差异。"
+    },
+    "hints": [
+      "样本是谁？能代表结论覆盖的全体吗？",
+      "「更健康」和「喝咖啡」谁先谁后？",
+      "没有对照组的比较，等于没有比较"
+    ],
+    "explanation": "这篇报道把年轻科技员工推广到所有人，把相关说成因果，还排除了对照组。平衡样本内的男女比例只能改善内部构成，无法代表老人或病人；统一咖啡剂量也不能替代不喝咖啡的对照。"
+  },
+  "en": {
+    "caseTitle": "Case: A Report Claiming \"Coffee Extends Life\"",
+    "witnessName": "Quoted in media coverage",
+    "testimony": "Major media are reporting: a study of young employees at tech companies found that people who drink more than three cups of coffee a day have noticeably healthier checkup results. The research team says the antioxidants in coffee slow aging, so drinking more coffee extends life. As for the non-coffee-drinking control group, the sample was too small and was excluded from the analysis.",
+    "textRefs": {
+      "spot_samplebias": "a study of young employees at tech companies",
+      "spot_corr": "the antioxidants in coffee slow aging, so drinking more coffee extends life",
+      "spot_control": "excluded from the analysis",
+      "debunk_samplebias": "Sample bias: only young, healthy tech employees were studied, yet the conclusion is generalized to everyone — the sample cannot represent the claim's population.",
+      "debunk_corr": "Correlation is not causation: coffee drinkers being healthier may mean they already had better habits, or the direction could be reversed — \"healthier checkups\" and \"coffee\" need an experiment to untangle.",
+      "debunk_control": "No control: excluding the only control group cancels the comparison itself — without a control there is no causal judgment.",
+      "q_samplebias": "Studying only young white-collar workers — can the conclusion represent the elderly, the sick, or manual laborers?",
+      "q_corr": "Between coffee and better checkups, which is the cause? Could a third factor drive both?",
+      "q_control": "Why was the control group excluded? What do the non-drinkers' numbers show?",
+      "q_d1": "Was the gender balance even within the young office-worker sample?",
+      "q_d2": "Did volunteers consume the same dose of coffee each day?",
+      "q_d3": "Were coffee drinkers and non-drinkers similar in exercise, diet, income, and baseline health?"
+    },
+    "nearMissFeedback": {
+      "q_d1": "Gender balance improves the sample’s internal mix, but young tech workers still cannot represent older, ill, or differently employed people.",
+      "q_d2": "A consistent dose reduces measurement noise, but cannot replace a non-coffee control or rule out lifestyle differences.",
+      "q_d3": "Comparing lifestyles checks some third variables, but an observational comparison still cannot prove coffee caused the health difference."
+    },
+    "hints": [
+      "Who is in the sample? Can it represent the population of the conclusion?",
+      "Which came first — \"healthier\" or \"coffee\"?",
+      "A comparison without a control group is no comparison at all"
+    ],
+    "explanation": "The report generalizes from young tech workers, turns correlation into causation, and excludes its control group. Balancing gender within that sample improves its composition but not its reach to older or ill people; equalizing coffee doses still cannot replace a non-coffee control."
+  }
+}

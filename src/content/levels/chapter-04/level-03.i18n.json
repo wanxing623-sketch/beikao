@@ -1,0 +1,22 @@
+{
+  "zh": {
+    "prompt": "某麦片包装印着「健康早餐」大字，配料表却排在前三的是白砂糖、植脂末与麦芽糖浆，还附了一行小字「富含膳食纤维」。品牌在广告里请健身博主说「每天一碗，轻盈一整天」。营养师指出：所谓「膳食纤维」来自添加剂，含量远低于宣传暗示；而高糖配方的长期影响，恰恰背着「健康」二字。那么货架上的「健康食品」合理范围，应校准在哪一档？",
+    "spectrumLabels": ["只有白水煮菜算健康", "包装写健康就是健康"],
+    "hints": [
+      "两端都在偷换「健康」——别急着选边",
+      "真刻度看营养成分与配料，不是广告词",
+      "陷阱：用「膳食纤维」这一真成分，撑起「整体健康」的假暗示"
+    ],
+    "explanation": "「健康食品」在两端都被偷换：一端把健康窄到只有白水煮菜，另一端把包装标语当事实。真实的刻度要看营养成分与配料，而非广告或直觉。这关的陷阱在于——品牌用「膳食纤维」这一真成分，撑起「整体健康」的假暗示。校准前先拆：是哪个层面的健康？证据是谁给的？"
+  },
+  "en": {
+    "prompt": "A cereal box shouts 'healthy breakfast', yet its top three ingredients are white sugar, hydrogenated fat, and malt syrup, with a fine-print line 'high in dietary fiber'. The ad hires a fitness blogger to say 'one bowl a day, light all day.' A nutritionist points out the 'fiber' comes from additives and is far below what the marketing implies, while the sugary formula's long-term effect runs against the word 'healthy'. So where should 'healthy food' on the shelf be calibrated?",
+    "spectrumLabels": ["Only boiled veg is healthy", "Label says healthy = healthy"],
+    "hints": [
+      "Both ends swap the meaning of 'healthy' — don't rush to a side",
+      "The real scale is nutrition and ingredients, not ad words",
+      "Trap: a true 'fiber' ingredient props up a false 'overall healthy' hint"
+    ],
+    "explanation": "'Healthy food' gets distorted at both ends: one narrows health to boiled vegetables only, the other treats the package slogan as fact. The real scale is nutrition and ingredients, not ads or intuition. The trap here: the brand uses a genuine 'dietary fiber' component to prop up a false 'overall healthy' implication. Before calibrating, unpack: which sense of health? Whose evidence?"
+  }
+}

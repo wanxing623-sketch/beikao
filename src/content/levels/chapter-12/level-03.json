@@ -1,0 +1,11 @@
+{
+  "levelId": "ch12-level03",
+  "chapter": 12,
+  "engine": "scale",
+  "difficulty": 3,
+  "contributor": "MistStride",
+  "rewardTags": ["data"],
+  "mode": "conclusion",
+  "idealRange": [34, 62],
+  "idealPoint": 48
+}
