@@ -9,11 +9,14 @@ import { CHAPTERS } from '../content/chapters'
 import RadarChart from '../components/RadarChart'
 import { RADAR_DIMENSIONS } from '../components/radarDimensions'
 import ShareCard from '../components/ShareCard'
+import PageHeader from '../components/PageHeader'
+import { useUiStore } from '../store/uiStore'
 import type { RadarDimension } from '../schema/levelTypes'
 
 export default function ProfilePage() {
   const navigate = useNavigate()
   const locale = useSettingsStore((state) => state.locale)
+  const showToast = useUiStore((state) => state.showToast)
   const { completed, radar, resetAll } = useProgressStore()
   const completedIds = LEVELS.filter((level) => completed[level.meta.levelId]).map((level) => level.meta.levelId)
   const doneCount = completedIds.length
@@ -42,8 +45,10 @@ export default function ProfilePage() {
       link.href = dataUrl
       link.download = `asking-right-questions-practice-${Date.now()}.png`
       link.click()
+      showToast(locale === 'zh' ? '练习记录图片已下载。' : 'Your practice record image is ready.', 'success')
     } catch (error) {
       console.error('练习记录生成失败:', error)
+      showToast(locale === 'zh' ? '图片生成失败，请稍后再试。' : 'The image could not be generated. Please try again.', 'error')
     } finally {
       setExporting(false)
     }
@@ -58,27 +63,22 @@ export default function ProfilePage() {
 
   return (
     <div className="min-h-screen bg-abyss">
-      <header className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 pt-7">
-        <button
-          type="button"
-          onClick={() => navigate('/')}
-          className="rounded-lg border border-line px-3 py-2 text-sm text-slate-600 transition hover:bg-panel-2 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-amber-500"
-        >
-          ← {locale === 'zh' ? '练习路线' : 'Practice route'}
-        </button>
-        <span className="text-sm font-bold tracking-wide text-slate-800">
-          {locale === 'zh' ? '练习记录' : 'Practice record'}
-        </span>
-        <button
-          type="button"
-          onClick={() => navigate('/')}
-          className="rounded-lg px-3 py-2 text-xs text-slate-500 hover:bg-panel-2 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-amber-500"
-        >
-          {locale === 'zh' ? '继续练习' : 'Keep practising'}
-        </button>
-      </header>
+      <PageHeader
+        backLabel={locale === 'zh' ? '练习路线' : 'Practice route'}
+        onBack={() => navigate('/')}
+        title={locale === 'zh' ? '练习记录' : 'Practice record'}
+        action={(
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="hidden rounded-lg border border-line bg-white/40 px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-amber-500/50 hover:bg-panel-2 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 sm:inline-flex"
+          >
+            {locale === 'zh' ? '继续练习' : 'Keep practising'}
+          </button>
+        )}
+      />
 
-      <main className="mx-auto max-w-3xl px-4 pb-16 pt-8">
+      <main id="main-content" className="mx-auto max-w-3xl px-4 pb-16 pt-8">
         <section className="rounded-2xl border border-line bg-panel p-5 shadow-[0_1px_8px_rgba(190,172,132,0.14)]" aria-labelledby="coverage-title">
           <div className="flex items-baseline justify-between gap-3">
             <div>
@@ -90,6 +90,15 @@ export default function ProfilePage() {
               </p>
             </div>
             <span className="font-mono text-xs text-gold">{doneCount}/{total}</span>
+          </div>
+          <div className="mt-4" aria-label={locale === 'zh' ? `已完成 ${doneCount}/${total} 个练习` : `${doneCount} of ${total} exercises complete`}>
+            <div className="mb-1.5 flex items-center justify-between text-xs text-slate-500">
+              <span>{locale === 'zh' ? '总体进度' : 'Overall progress'}</span>
+              <span className="font-mono">{doneCount}/{total}</span>
+            </div>
+            <div className="h-2 overflow-hidden rounded-full bg-panel-2" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={doneCount}>
+              <div className="h-full rounded-full bg-gold transition-[width] duration-500" style={{ width: `${total ? (doneCount / total) * 100 : 0}%` }} />
+            </div>
           </div>
           <div className="mt-3">
             <RadarChart values={radar} locale={locale} />
@@ -111,7 +120,8 @@ export default function ProfilePage() {
                 type="button"
                 onClick={handleShare}
                 disabled={exporting}
-                className="rounded-xl bg-gold px-4 py-2.5 text-xs font-bold text-white shadow-[0_4px_14px_rgba(217,154,30,0.22)] transition hover:brightness-105 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-amber-500"
+                aria-busy={exporting}
+                className="rounded-xl bg-gold px-4 py-2.5 text-xs font-bold text-white shadow-[0_4px_14px_rgba(217,154,30,0.22)] transition hover:brightness-105 disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-amber-500"
               >
                 {exporting
                   ? locale === 'zh' ? '生成中…' : 'Preparing…'

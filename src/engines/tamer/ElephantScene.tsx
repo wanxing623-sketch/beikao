@@ -46,7 +46,14 @@ export default function ElephantScene({ rage, calmKey, raging, locale }: Props) 
           <span>{t.rageLabel}</span>
           <span className="font-mono">{Math.round(percent)}%</span>
         </div>
-        <div className="h-2.5 overflow-hidden rounded-full border border-line bg-panel-2">
+        <div
+          className="h-2.5 overflow-hidden rounded-full border border-line bg-panel-2"
+          role="progressbar"
+          aria-label={t.rageLabel}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(percent)}
+        >
           <motion.div
             className={`h-full rounded-full ${percent >= 70 ? 'bg-rose-500' : 'bg-amber-500'}`}
             animate={{ width: `${percent}%` }}

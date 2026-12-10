@@ -26,7 +26,14 @@ export default function CredibilityBar({ value, max, collapsed, locale }: Props)
           <span className="text-slate-400">/{max}</span>
         </span>
       </div>
-      <div className="h-3.5 overflow-hidden rounded-full border border-court/30 bg-panel-2">
+      <div
+        className="h-3.5 overflow-hidden rounded-full border border-court/30 bg-panel-2"
+        role="progressbar"
+        aria-label={t.credibilityLabel}
+        aria-valuemin={0}
+        aria-valuemax={max}
+        aria-valuenow={Math.round(value)}
+      >
         <motion.div
           className={`h-full rounded-full ${
             pct <= 30 ? 'bg-gradient-to-r from-red-900 to-court' : 'bg-gradient-to-r from-court-deep to-court'

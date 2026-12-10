@@ -22,7 +22,6 @@ import { orderCourtroomQuestions } from './questionOrder'
 
 interface Props {
   level: CourtroomRuntimeLevel
-  onExit: () => void
   onHome: () => void
   onReplay: () => void
   nextLevelId?: string
@@ -42,7 +41,6 @@ const WORD_OF = {
 
 export default function CourtroomEngine({
   level,
-  onExit,
   onHome,
   onReplay,
   nextLevelId,
@@ -225,13 +223,6 @@ export default function CourtroomEngine({
     <div data-engine="courtroom" className="mx-auto w-full max-w-3xl px-4 pb-16">
       {/* 顶部状态栏 */}
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={onExit}
-          className="rounded-lg border border-line px-3 py-1.5 text-sm text-slate-600 transition hover:bg-panel-2 hover:text-slate-900"
-        >
-          ← {t.back}
-        </button>
         <span className="rounded-lg border border-court/40 bg-court/5 px-3 py-1.5 font-mono text-xs font-semibold tracking-widest text-court">
           {MODE_LABEL[locale][mode]}
         </span>

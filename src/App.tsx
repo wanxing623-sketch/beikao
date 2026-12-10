@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { MotionConfig } from 'framer-motion'
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import ChapterPage from './pages/ChapterPage'
@@ -18,16 +19,18 @@ function RouteReset() {
 
 export default function App() {
   return (
-    <HashRouter>
-      <RouteReset />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/chapter/:chapterId" element={<ChapterPage />} />
-        <Route path="/level/:levelId" element={<LevelPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="*" element={<HomePage />} />
-      </Routes>
-      <FeedbackToast />
-    </HashRouter>
+    <MotionConfig reducedMotion="user">
+      <HashRouter>
+        <RouteReset />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/chapter/:chapterId" element={<ChapterPage />} />
+          <Route path="/level/:levelId" element={<LevelPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="*" element={<HomePage />} />
+        </Routes>
+        <FeedbackToast />
+      </HashRouter>
+    </MotionConfig>
   )
 }

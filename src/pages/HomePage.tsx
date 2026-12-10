@@ -124,15 +124,18 @@ export default function HomePage() {
           onSkip={skipOnboarding}
         />
       )}
+      <a className="skip-link" href="#main-content">
+        {locale === 'zh' ? '跳到主要内容' : 'Skip to main content'}
+      </a>
       {/* 顶部导航 */}
-      <nav className="sticky top-0 z-30 border-b border-line/60 bg-abyss/80 backdrop-blur-md">
+      <nav className="sticky top-0 z-30 border-b border-line/60 bg-abyss/80 backdrop-blur-md" aria-label="Primary">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <div className="flex items-center gap-2 text-amber-700">
-            <span className="text-xl">⛏</span>
+          <a href="#/" aria-label={locale === 'zh' ? '返回首页' : 'Back to home'} className="flex items-center gap-2 text-amber-700">
+            <span className="text-xl" aria-hidden="true">⛏</span>
             <span className="text-sm font-bold tracking-wide">
               {locale === 'zh' ? '学会提问' : 'Asking the Right Questions'}
             </span>
-          </div>
+          </a>
           <div className="flex items-center gap-2">
             <GitHubLink locale={locale} placement="nav" />
             <button
@@ -153,8 +156,9 @@ export default function HomePage() {
         </div>
       </nav>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden">
+      <main id="main-content">
+        {/* Hero */}
+        <section className="relative overflow-hidden">
         <div className="bg-grid pointer-events-none absolute inset-0 opacity-50" />
         <div className="pointer-events-none absolute -top-32 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" />
         <div className="relative mx-auto max-w-4xl px-4 pb-14 pt-16 text-center">
@@ -365,7 +369,8 @@ export default function HomePage() {
             )
           })}
         </div>
-      </section>
+        </section>
+      </main>
 
       <ThinkingMoveModal
         engine={selectedEngine}

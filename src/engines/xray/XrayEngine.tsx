@@ -24,7 +24,6 @@ import type { XrayStepReview } from '../../schema/stepReview'
 
 interface Props {
   level: XrayRuntimeLevel
-  onExit: () => void
   onHome: () => void
   onReplay: () => void
   nextLevelId?: string
@@ -87,7 +86,6 @@ function splitGapMarks(text: string): Array<{ kind: 'text'; text: string } | { k
 
 export default function XrayEngine({
   level,
-  onExit,
   onHome,
   onReplay,
   nextLevelId,
@@ -331,13 +329,6 @@ export default function XrayEngine({
     <div data-engine="xray" className="mx-auto w-full max-w-3xl px-4 pb-16">
       {/* 顶部状态栏 */}
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={onExit}
-          className="rounded-lg border border-line px-3 py-1.5 text-sm text-slate-600 transition hover:bg-panel-2 hover:text-slate-900"
-        >
-          ← {locale === 'zh' ? '返回章节' : 'Back'}
-        </button>
         <span className="rounded-lg border border-cyan-600/40 bg-cyan-50 px-3 py-1.5 font-mono text-xs font-semibold tracking-widest text-cyan-800">
           {MODE_LABEL[locale][mode]}
         </span>
@@ -346,7 +337,14 @@ export default function XrayEngine({
           <span className="font-mono text-sm text-cyan-700">
             {foundCount}/{total}
           </span>
-          <div className="h-1.5 w-28 overflow-hidden rounded-full bg-panel-2">
+          <div
+            className="h-1.5 w-28 overflow-hidden rounded-full bg-panel-2"
+            role="progressbar"
+            aria-label={locale === 'zh' ? '论证还原进度' : 'Argument restoration progress'}
+            aria-valuemin={0}
+            aria-valuemax={total}
+            aria-valuenow={foundCount}
+          >
             <motion.div
               className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-emerald-500"
               animate={{ width: `${progress}%` }}
