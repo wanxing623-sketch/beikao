@@ -1,0 +1,41 @@
+// 数据检查界面的通用文案；保留内部 defusal 名称，避免把统计判断包装成拆弹游戏。
+export const DEFUSE_UI = {
+  zh: {
+    objective: (n: number) => `请检查图表中 ${n} 个可能误导判断的地方`,
+    manualTitle: '检查清单',
+    manualTip: '先看检查方向，再在图表中找对应位置',
+    suspect: '待检查',
+    defused: '已检查',
+    defuseToast: '发现问题：',
+    wrongToast: '这里看起来可疑，但它本身没有问题。',
+    wrongHint: '这不是问题所在。',
+    alreadyToast: '这里已经检查过了。',
+    completeTitle: '图表检查完成',
+    completeSub: '你找到了会改变解读的统计细节。',
+    reset: '重新检查',
+    back: '返回章节',
+    progress: '已检查',
+    clean: '检查得很仔细。',
+    messy: '中间有几次试探，但关键细节都找到了。',
+  },
+  en: {
+    objective: (n: number) => `Check ${n} places in the chart that may distort the conclusion`,
+    manualTitle: 'Check list',
+    manualTip: 'Read the direction first, then find its location on the chart',
+    suspect: 'To check',
+    defused: 'Checked',
+    defuseToast: 'Issue found: ',
+    wrongToast: 'This spot looks suspicious, but it is not the problem.',
+    wrongHint: 'This is not where the problem lives.',
+    alreadyToast: 'This spot has already been checked.',
+    completeTitle: 'Chart check complete',
+    completeSub: 'You found the statistical details that change the reading.',
+    reset: 'Start over',
+    back: 'Back to chapter',
+    progress: 'Checked',
+    clean: 'Careful checking.',
+    messy: 'A few tries, but you found every important detail.',
+  },
+} as const
+
+export type DefuseUIDict = (typeof DEFUSE_UI)['zh']
