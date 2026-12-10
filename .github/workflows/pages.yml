@@ -1,4 +1,5 @@
 name: Deploy website
+# Pages is enabled in the repository settings; pushes to this branch publish docs/.
 
 on:
   push:
