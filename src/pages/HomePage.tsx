@@ -1,110 +1,41 @@
-// 首页：把练习入口、进度和路线放在同一页，减少营销式文案和无关装饰。
+// 首页：淘金路线图。13 章节点用矿脉串成一条横向路线，未解锁章节置灰。
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import { CHAPTERS, ENGINE_BADGES } from '../content/chapters'
 import { LEVELS } from '../content/levelIndex'
 import { useSettingsStore } from '../store/settingsStore'
 import { useProgressStore } from '../store/progressStore'
+import { RADAR_DIMENSIONS } from '../components/radarDimensions'
 import FirstRunOnboarding, { ONBOARDING_STORAGE_KEY } from '../components/FirstRunOnboarding'
 import GitHubLink from '../components/GitHubLink'
 import ThinkingMoveModal from '../components/ThinkingMoveModal'
 import type { EngineType } from '../schema/levelTypes'
 
-const COPY = {
-  zh: {
-    tag: (total: number) => `${total} 个练习 · 中英双语 · 自动保存在本机`,
-    heroTitle: '先停一下，再判断',
-    heroDesc: '这里不测你的“聪明程度”。每次只练一个动作：看清主张、检查证据，或者找出还缺的那条信息。',
-    start: '从第一关开始',
-    continue: '继续上次练习',
-    report: '查看练习记录',
-    progressEmpty: '不需要注册，进度只保存在这台设备上',
-    progress: (done: number, total: number) => `已完成 ${done}/${total} 个练习`,
-    next: '接着练',
-    nextEmpty: '从第一个练习开始',
-    nextAll: '所有练习都完成了',
-    open: '打开',
-    completed: '已完成',
-    roadmap: '练习路线',
-    roadmapDesc: '从看清一段话在说什么，到检查自己的第一反应。你可以按顺序来，也可以挑感兴趣的主题。',
-    methods: '五种检查方法',
-    methodsDesc: '遇到一条说法时，可以拿来用的五个问题方向。',
-    learn: '先了解方法',
-    footer: '根据《学会提问》改编 · 欢迎提出修改建议或贡献练习',
-    profile: '练习记录',
-    language: '中文',
-    switchLanguage: 'EN',
-    chapter: (id: number) => `第 ${id} 章`,
-  },
-  en: {
-    tag: (total: number) => `${total} exercises · bilingual · saved on this device`,
-    heroTitle: 'Pause, then judge',
-    heroDesc: 'This is not a test of how smart you are. Each exercise practises one move: clarify a claim, check evidence, or notice what is missing.',
-    start: 'Start at Level One',
-    continue: 'Continue where you left off',
-    report: 'View practice record',
-    progressEmpty: 'No sign-up. Your progress stays on this device.',
-    progress: (done: number, total: number) => `${done}/${total} exercises complete`,
-    next: 'Continue practice',
-    nextEmpty: 'Start the first exercise',
-    nextAll: 'All exercises complete',
-    open: 'Open',
-    completed: 'Completed',
-    roadmap: 'Practice route',
-    roadmapDesc: 'Start by seeing what a claim is doing, then learn to check evidence and your own first reaction. Follow the order or choose a topic.',
-    methods: 'Five ways to check a claim',
-    methodsDesc: 'Five practical directions to try when you meet a confident-sounding statement.',
-    learn: 'Read about the method',
-    footer: 'Inspired by Asking the Right Questions · suggestions and exercise contributions welcome',
-    profile: 'Practice record',
-    language: 'EN',
-    switchLanguage: '中文',
-    chapter: (id: number) => `Chapter ${id}`,
-  },
-} as const
-
-const METHOD_ORDER: Array<[EngineType, string]> = [
-  ['xray', 'A'],
-  ['courtroom', 'B'],
-  ['scale', 'C'],
-  ['defusal', 'D'],
-  ['tamer', 'E'],
-]
-
-const METHOD_ACTIONS = {
-  zh: {
-    xray: '拆出主张、理由和假设',
-    courtroom: '检查证据和替代解释',
-    scale: '把模糊词和结论说具体',
-    defusal: '补回数字背后的参照系',
-    tamer: '在第一反应后留一点时间',
-  },
-  en: {
-    xray: 'Separate claims, reasons, and assumptions',
-    courtroom: 'Check evidence and rival explanations',
-    scale: 'Make vague words and claims precise',
-    defusal: 'Restore the frame behind a number',
-    tamer: 'Leave room after the first reaction',
-  },
+const DIMENSION_LABEL = {
+  zh: { structure: '结构识别力', evidence: '证据鉴别力', assumption: '假设挖掘力', fallacy: '谬误免疫力', data: '数据免疫力', emotion: '情绪自控力' },
+  en: { structure: 'Structure', evidence: 'Evidence', assumption: 'Assumption', fallacy: 'Fallacy', data: 'Data', emotion: 'Emotion' },
 } as const
 
 export default function HomePage() {
   const locale = useSettingsStore((s) => s.locale)
   const setLocale = useSettingsStore((s) => s.setLocale)
   const completed = useProgressStore((s) => s.completed)
+  const radar = useProgressStore((s) => s.radar)
   const navigate = useNavigate()
   const [selectedEngine, setSelectedEngine] = useState<EngineType | null>(null)
   const [showOnboarding, setShowOnboarding] = useState(
     () => typeof window !== 'undefined' && window.localStorage.getItem(ONBOARDING_STORAGE_KEY) === null,
   )
 
-  const t = COPY[locale]
-  const playableChapterIds = new Set(LEVELS.map((level) => level.meta.chapter))
+  const playableChapterIds = new Set(LEVELS.map((l) => l.meta.chapter))
   const totalLevels = LEVELS.length
-  const doneLevels = LEVELS.filter((level) => completed[level.meta.levelId]).length
-  const nextLevel = LEVELS.find((level) => !completed[level.meta.levelId])
+  const doneLevels = LEVELS.filter((l) => completed[l.meta.levelId]).length
   const allDone = doneLevels === totalLevels && totalLevels > 0
-  const progressPercent = totalLevels === 0 ? 0 : Math.round((doneLevels / totalLevels) * 100)
+
+  // 下一个未通关关卡（按 LEVELS 顺序）
+  const nextLevel = LEVELS.find((l) => !completed[l.meta.levelId])
+  const shouldShowOnboarding = showOnboarding && doneLevels === 0
 
   const finishOnboarding = (destination: 'level' | 'roadmap') => {
     window.localStorage.setItem(ONBOARDING_STORAGE_KEY, 'complete')
@@ -121,14 +52,71 @@ export default function HomePage() {
     setShowOnboarding(false)
   }
 
-  const openNext = () => {
-    if (nextLevel) navigate(`/level/${nextLevel.meta.levelId}`)
-    else navigate('/profile')
-  }
+  // 平均分（基于已通关）
+  const scores = LEVELS
+    .map((l) => completed[l.meta.levelId]?.score)
+    .filter((s): s is number => typeof s === 'number')
+  const avgScore = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0
+
+  // 强势 / 弱势维度（仅在有进度时显示）
+  const radarEntries = RADAR_DIMENSIONS.map((d) => [d.key, radar[d.key] ?? 0] as [string, number])
+  const maxDim = allDone ? radarEntries[0] : radarEntries.reduce((a, b) => (a[1] >= b[1] ? a : b))
+  const minDim = allDone ? radarEntries[5] : radarEntries.reduce((a, b) => (a[1] <= b[1] ? a : b))
+
+  const t = {
+    zh: {
+      tag: `${totalLevels} 关 · 中英双语 · 进度留在本地`,
+      hero1: '别急着相信，',
+      hero2: '先问对问题',
+      desc: '用 5 种互动训练拆开论证、证据、数据与直觉。每一关，都在练一个能带进工作与生活的思考动作。',
+      cta: allDone ? '查看思维报告' : doneLevels > 0 ? '继续训练' : '从第一关开始',
+      completeLabel: '🎉 全部完成',
+      nextTitle: allDone ? '✓ 训练完成' : doneLevels > 0 ? '🎯 继续训练' : '🎯 从这里开始',
+      nextCta: allDone ? '查看报告' : '进入关卡',
+      reportTitle: '📊 能力画像',
+      reportSub: `完成 ${doneLevels}/${totalLevels} 关 · 平均 ${avgScore} 分`,
+      strengthLabel: '🏔 强势',
+      weaknessLabel: '🎯 待补',
+      reportCta: '查看完整雷达',
+      emptyReport: '完成关卡后，生成你的六维思维画像',
+      emptyReportCta: '了解能力维度',
+      roadmap: '13 章训练路径',
+      roadmapSub: '从识别结论，到管理自己的思维冲动',
+      playable: '进入',
+      engineTitle: '5 个思考动作',
+      engineDesc: '遇到真实问题时，可以反复调用的判断工具',
+      progress: doneLevels > 0 ? `已完成 ${doneLevels}/${totalLevels}` : '无需注册 · 立即开始',
+      footer: '根据《学会提问》改编 · 内容驱动 · 欢迎贡献关卡',
+    },
+    en: {
+      tag: `${totalLevels} levels · bilingual · local progress`,
+      hero1: "Don't just believe —",
+      hero2: 'ask the right questions',
+      desc: 'Five interactive drills help you separate arguments, evidence, data, and impulse. Every level practices a thinking move you can reuse in work and life.',
+      cta: allDone ? 'View My Report' : doneLevels > 0 ? 'Continue Training' : 'Start at Level One',
+      completeLabel: '🎉 All complete',
+      nextTitle: allDone ? '✓ Training complete' : doneLevels > 0 ? '🎯 Continue' : '🎯 Start here',
+      nextCta: allDone ? 'View report' : 'Enter level',
+      reportTitle: '📊 Skill profile',
+      reportSub: `${doneLevels}/${totalLevels} complete · ${avgScore} avg`,
+      strengthLabel: '🏔 Strength',
+      weaknessLabel: '🎯 To grow',
+      reportCta: 'View full radar',
+      emptyReport: 'Complete a level to build your six-dimension profile',
+      emptyReportCta: 'Explore the dimensions',
+      roadmap: 'A 13-chapter path',
+      roadmapSub: 'From finding conclusions to managing your own impulses',
+      playable: 'Open',
+      engineTitle: '5 thinking moves',
+      engineDesc: 'Reusable tools for judgments beyond the game',
+      progress: doneLevels > 0 ? `${doneLevels}/${totalLevels} complete` : 'No signup · start now',
+      footer: 'Inspired by Asking the Right Questions · open to level contributions',
+    },
+  }[locale]
 
   return (
     <div className="min-h-screen bg-abyss">
-      {showOnboarding && doneLevels === 0 && (
+      {shouldShowOnboarding && (
         <FirstRunOnboarding
           locale={locale}
           onToggleLocale={() => setLocale(locale === 'zh' ? 'en' : 'zh')}
@@ -136,166 +124,248 @@ export default function HomePage() {
           onSkip={skipOnboarding}
         />
       )}
-
-      <a className="skip-link" href="#main-content">
-        {locale === 'zh' ? '跳到主要内容' : 'Skip to main content'}
-      </a>
-
-      <header className="sticky top-0 z-30 border-b border-line/80 bg-abyss/95 backdrop-blur-md">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3" aria-label="Primary">
-          <a href="#/" className="flex items-center gap-2 text-sm font-bold tracking-wide text-slate-800">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-amber-500/50 text-xs font-bold text-amber-700" aria-hidden="true">
-              ?
+      {/* 顶部导航 */}
+      <nav className="sticky top-0 z-30 border-b border-line/60 bg-abyss/80 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+          <div className="flex items-center gap-2 text-amber-700">
+            <span className="text-xl">⛏</span>
+            <span className="text-sm font-bold tracking-wide">
+              {locale === 'zh' ? '学会提问' : 'Asking the Right Questions'}
             </span>
-            <span>{locale === 'zh' ? '学会提问' : 'Asking the Right Questions'}</span>
-          </a>
+          </div>
           <div className="flex items-center gap-2">
             <GitHubLink locale={locale} placement="nav" />
             <button
               type="button"
               onClick={() => navigate('/profile')}
-              className="rounded-lg border border-line px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-amber-600/50 hover:text-amber-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+              className="rounded-lg border border-line px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-amber-600/50 hover:text-amber-700"
             >
-              {t.profile}
+              🧭 {locale === 'zh' ? '我的思维雷达' : 'My Radar'}
             </button>
             <button
               type="button"
               onClick={() => setLocale(locale === 'zh' ? 'en' : 'zh')}
-              className="rounded-lg border border-line px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-amber-600/50 hover:text-amber-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
-              aria-label={locale === 'zh' ? 'Switch to English' : '切换为中文'}
+              className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-amber-600/50 hover:text-amber-700"
             >
-              {t.switchLanguage}
+              {locale === 'zh' ? 'EN' : '中文'}
             </button>
           </div>
-        </nav>
-      </header>
+        </div>
+      </nav>
 
-      <main id="main-content">
-        <section className="relative overflow-hidden border-b border-line/70">
-          <div className="bg-grid pointer-events-none absolute inset-0 opacity-40" />
-          <div className="relative mx-auto grid max-w-6xl gap-10 px-4 pb-14 pt-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:pb-20 lg:pt-20">
-            <div>
-              <p className="inline-flex rounded-full border border-amber-500/40 bg-amber-50 px-3 py-1 text-xs font-medium tracking-wide text-amber-800">
-                {t.tag(totalLevels)}
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="bg-grid pointer-events-none absolute inset-0 opacity-50" />
+        <div className="pointer-events-none absolute -top-32 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" />
+        <div className="relative mx-auto max-w-4xl px-4 pb-14 pt-16 text-center">
+          <span className="inline-block rounded-full border border-amber-500/40 bg-amber-100 px-3.5 py-1 text-xs font-medium tracking-wide text-amber-700">
+            {t.tag}
+          </span>
+          <h1 className="mt-5 text-4xl font-black leading-tight text-slate-800 sm:text-5xl">
+            {t.hero1}
+            <span className="block bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 bg-clip-text text-transparent">
+              {t.hero2}
+            </span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+            {t.desc}
+          </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => {
+                if (nextLevel) navigate(`/level/${nextLevel.meta.levelId}`)
+                else navigate('/profile')
+              }}
+              className="rounded-xl bg-gold px-7 py-3 text-sm font-bold text-white shadow-[0_8px_24px_rgba(217,154,30,0.3)] transition hover:brightness-110"
+            >
+              {t.cta} →
+            </motion.button>
+            <span className="font-mono text-xs text-slate-500">{t.progress}</span>
+          </div>
+
+          {/* 下一关 + 思维报告（替换原"海绵 vs 淘金"概念框——有真实内容、可点击） */}
+          <div className="mx-auto mt-10 grid max-w-2xl gap-3 text-left sm:grid-cols-2">
+            {/* 卡 1：下一关 / 全部通关 */}
+            <button
+              type="button"
+              onClick={() => {
+                if (nextLevel) navigate(`/level/${nextLevel.meta.levelId}`)
+                else navigate('/profile')
+              }}
+              className="group flex flex-col rounded-2xl border border-amber-500/50 bg-amber-50 p-4 text-left transition hover:border-amber-500 hover:shadow-[0_8px_24px_rgba(217,154,30,0.15)]"
+            >
+              <p className="text-xs font-bold uppercase tracking-widest text-amber-700">{t.nextTitle}</p>
+              {allDone ? (
+                <p className="mt-2 text-sm font-bold text-slate-800">{t.completeLabel}</p>
+              ) : nextLevel ? (
+                (() => {
+                  const ch = CHAPTERS.find((c) => c.id === nextLevel.meta.chapter)
+                  const badge = ch?.engine ? ENGINE_BADGES[ch.engine] : null
+                  return (
+                    <p className="mt-2 text-sm font-bold text-slate-800">
+                      {locale === 'zh'
+                        ? `第 ${ch?.id} 章 · ${badge?.icon ?? ''} ${badge?.zh ?? ''}`
+                        : `Ch.${ch?.id} · ${badge?.icon ?? ''} ${badge?.en ?? ''}`}
+                    </p>
+                  )
+                })()
+              ) : null}
+              <p className="mt-2 text-xs font-semibold text-amber-700 transition group-hover:translate-x-1">
+                {t.nextCta} →
               </p>
-              <h1 className="mt-5 max-w-2xl text-4xl font-bold leading-tight text-slate-900 sm:text-5xl">
-                {t.heroTitle}
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-8 text-slate-600">{t.heroDesc}</p>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={openNext}
-                  className="rounded-xl bg-gold px-6 py-3 text-sm font-bold text-white shadow-[0_6px_18px_rgba(217,154,30,0.24)] transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
-                >
-                  {allDone ? t.report : doneLevels > 0 ? t.continue : t.start} →
-                </button>
-                <span className="text-xs text-slate-500">
-                  {doneLevels > 0 ? t.progress(doneLevels, totalLevels) : t.progressEmpty}
-                </span>
-              </div>
-            </div>
+            </button>
 
-            <section className="rounded-2xl border border-line bg-white/85 p-5 shadow-[0_4px_18px_rgba(120,95,45,0.08)]" aria-label={t.next}>
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">{t.next}</p>
-                  <h2 className="mt-2 text-lg font-bold text-slate-900">
-                    {allDone
-                      ? t.nextAll
-                      : nextLevel
-                        ? (() => {
-                            const chapter = CHAPTERS.find((item) => item.id === nextLevel.meta.chapter)
-                            return chapter ? `${t.chapter(chapter.id)} · ${chapter.title[locale]}` : nextLevel.meta.levelId
-                          })()
-                        : t.nextEmpty}
-                  </h2>
-                </div>
-                <span className="font-mono text-sm text-amber-700">{progressPercent}%</span>
-              </div>
-              <div className="mt-4 h-2 overflow-hidden rounded-full bg-panel-2" aria-hidden="true">
-                <div className="h-full rounded-full bg-gold transition-[width] duration-500" style={{ width: `${progressPercent}%` }} />
-              </div>
-              <button
-                type="button"
-                onClick={openNext}
-                className="mt-5 w-full rounded-lg border border-line px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-amber-500/60 hover:bg-amber-50 hover:text-amber-800 focus-visible:outline-2 focus-visible:outline-amber-500"
-              >
-                {allDone ? t.report : t.open} →
-              </button>
-            </section>
+            {/* 卡 2：思维报告（已有进度时显示强弱维度；全空时提示去雷达） */}
+            <button
+              type="button"
+              onClick={() => navigate('/profile')}
+              className="group flex flex-col rounded-2xl border border-line bg-white p-4 text-left transition hover:border-cyan-600/50 hover:shadow-[0_8px_24px_rgba(14,116,144,0.12)]"
+            >
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-500">{t.reportTitle}</p>
+              {doneLevels > 0 ? (
+                <>
+                  <p className="mt-2 text-sm font-bold text-slate-800">{t.reportSub}</p>
+                  <p className="mt-2 text-[11px] leading-relaxed text-slate-600">
+                    <span className="text-emerald-600 font-semibold">{t.strengthLabel}</span> {DIMENSION_LABEL[locale][maxDim[0] as keyof typeof DIMENSION_LABEL.zh]} {maxDim[1]}
+                    <br />
+                    <span className="text-amber-600 font-semibold">{t.weaknessLabel}</span> {DIMENSION_LABEL[locale][minDim[0] as keyof typeof DIMENSION_LABEL.zh]} {minDim[1]}
+                  </p>
+                  <p className="mt-2 text-xs font-semibold text-cyan-700 transition group-hover:translate-x-1">
+                    {t.reportCta}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-500">{t.emptyReport}</p>
+                  <p className="mt-2 text-xs font-semibold text-cyan-700 transition group-hover:translate-x-1">
+                    {t.emptyReportCta}
+                  </p>
+                </>
+              )}
+            </button>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section id="roadmap" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-12" aria-labelledby="roadmap-title">
-          <div className="max-w-2xl">
-            <h2 id="roadmap-title" className="text-2xl font-bold text-slate-900">{t.roadmap}</h2>
-            <p className="mt-2 text-sm leading-7 text-slate-600">{t.roadmapDesc}</p>
-          </div>
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {CHAPTERS.map((chapter) => {
-              const levels = LEVELS.filter((level) => level.meta.chapter === chapter.id)
-              const isPlayable = playableChapterIds.has(chapter.id)
-              const doneCount = levels.filter((level) => completed[level.meta.levelId]).length
-              const badge = chapter.engine ? ENGINE_BADGES[chapter.engine] : null
-              return (
-                <button
-                  key={chapter.id}
+      {/* 淘金路线图 */}
+      <section id="roadmap" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-10">
+        <h2 className="text-center text-lg font-bold text-slate-800">🗺️ {t.roadmap}</h2>
+        <p className="mt-1 text-center text-xs text-slate-500">{t.roadmapSub}</p>
+
+        <div className="scroll-thin mt-6 flex gap-3 overflow-x-auto pb-3">
+          {CHAPTERS.map((c, i) => {
+            const isPlayable = playableChapterIds.has(c.id)
+            const isDone = LEVELS.some(
+              (l) => l.meta.chapter === c.id && completed[l.meta.levelId],
+            )
+            const badge = c.engine ? ENGINE_BADGES[c.engine] : null
+            return (
+              <div key={c.id} className="flex shrink-0 items-center">
+                {i > 0 && <span className="mx-1 h-px w-6 bg-line" />}
+                <motion.button
                   type="button"
                   disabled={!isPlayable}
-                  onClick={() => navigate(`/chapter/${chapter.id}`)}
-                  className={`group rounded-xl border p-4 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 ${
+                  whileHover={isPlayable ? { y: -4 } : undefined}
+                  onClick={() => navigate(`/chapter/${c.id}`)}
+                  className={`relative w-44 rounded-2xl border p-4 text-left transition ${
                     isPlayable
-                      ? 'border-line bg-white hover:-translate-y-0.5 hover:border-amber-500/60 hover:shadow-[0_5px_16px_rgba(120,95,45,0.09)]'
-                      : 'cursor-not-allowed border-line/70 bg-white/45 opacity-60'
+                      ? isDone
+                        ? 'border-gold/60 bg-gold/10'
+                        : 'border-gold/35 bg-panel hover:border-gold/70'
+                      : 'border-line bg-white/60 opacity-60'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="font-mono text-lg font-bold text-amber-700">{String(chapter.id).padStart(2, '0')}</span>
-                    <span className="text-xs text-slate-500">
-                      {isPlayable ? `${doneCount}/${levels.length}` : '—'}
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-2xl font-black text-amber-600">
+                      {String(c.id).padStart(2, '0')}
                     </span>
+                    {isPlayable ? (
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                          isDone
+                            ? 'bg-gold text-white'
+                            : 'border border-cyan-600/40 bg-cyan-50 text-cyan-700'
+                        }`}
+                      >
+                        {isDone ? '★' : t.playable}
+                      </span>
+                    ) : (
+                      <span className="text-slate-600">🔒</span>
+                    )}
                   </div>
-                  <h3 className="mt-3 text-sm font-bold leading-6 text-slate-900">{chapter.title[locale]}</h3>
-                  <p className="mt-1 text-xs leading-5 text-slate-500">{chapter.focus[locale]}</p>
-                  <div className="mt-4 flex items-center justify-between text-xs">
-                    <span className="text-slate-500">{badge?.[locale] ?? ''}</span>
-                    {isPlayable && <span className="font-semibold text-amber-800 group-hover:translate-x-0.5">{doneCount === levels.length && levels.length > 0 ? t.completed : t.open} →</span>}
-                  </div>
-                </button>
-              )
-            })}
-          </div>
-        </section>
+                  <p className="mt-2.5 line-clamp-2 text-xs font-semibold leading-snug text-slate-800">
+                    {c.title[locale]}
+                  </p>
+                  <p className="mt-1 line-clamp-1 text-[10px] text-slate-500">{c.focus[locale]}</p>
+                  {badge && (
+                    <p className="mt-2 text-[10px] text-slate-500">
+                      {badge.icon} {badge[locale]}
+                    </p>
+                  )}
+                </motion.button>
+              </div>
+            )
+          })}
+        </div>
+      </section>
 
-        <section className="border-y border-line/70 bg-panel-2/45" aria-labelledby="methods-title">
-          <div className="mx-auto max-w-6xl px-4 py-12">
-            <h2 id="methods-title" className="text-2xl font-bold text-slate-900">{t.methods}</h2>
-            <p className="mt-2 text-sm leading-7 text-slate-600">{t.methodsDesc}</p>
-            <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              {METHOD_ORDER.map(([engine, letter]) => {
-                const badge = ENGINE_BADGES[engine]
-                return (
-                  <button
-                    key={engine}
-                    data-testid={`thinking-move-${engine}`}
-                    type="button"
-                    aria-haspopup="dialog"
-                    aria-controls="thinking-move-dialog"
-                    onClick={() => setSelectedEngine(engine)}
-                    className="group rounded-xl border border-line bg-white p-4 text-left transition hover:-translate-y-0.5 hover:border-amber-500/55 hover:shadow-[0_5px_16px_rgba(120,95,45,0.09)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
-                  >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-amber-500/40 bg-amber-50 text-xs font-bold text-amber-800">{letter}</span>
-                    <h3 className="mt-4 text-sm font-bold text-slate-900">{badge[locale]}</h3>
-                    <p className="mt-1 text-xs leading-5 text-slate-600">{METHOD_ACTIONS[locale][engine]}</p>
-                    <p className="mt-4 text-xs font-semibold text-amber-800">{t.learn} →</p>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        </section>
-      </main>
+      {/* 五引擎 */}
+      <section className="mx-auto max-w-6xl px-4 pb-16">
+        <h2 className="text-center text-lg font-bold text-slate-800">🧩 {t.engineTitle}</h2>
+        <p className="mt-1 text-center text-xs text-slate-500">{t.engineDesc}</p>
+        <div className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {(
+            [
+              ['xray', '🔍'],
+              ['courtroom', '⚖️'],
+              ['scale', '⚗️'],
+              ['defusal', '🧨'],
+              ['tamer', '🐘'],
+            ] as [EngineType, string][]
+          ).map(([engine, icon]) => {
+            const b = ENGINE_BADGES[engine]
+            const action = {
+              zh: {
+                xray: '拆出结论与理由',
+                courtroom: '质询证据与谬误',
+                scale: '校准词义与结论',
+                defusal: '识破统计陷阱',
+                tamer: '拦住直觉性判断',
+              },
+              en: {
+                xray: 'Map claims and reasons',
+                courtroom: 'Challenge evidence and fallacies',
+                scale: 'Calibrate meaning and conclusions',
+                defusal: 'Expose statistical traps',
+                tamer: 'Interrupt snap judgments',
+              },
+            }[locale][engine]
+            return (
+              <motion.button
+                key={engine}
+                data-testid={`thinking-move-${engine}`}
+                type="button"
+                aria-haspopup="dialog"
+                aria-controls="thinking-move-dialog"
+                whileHover={{ y: -4 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setSelectedEngine(engine)}
+                className="group rounded-2xl border border-line bg-panel p-4 text-center transition hover:border-amber-500/45 hover:bg-white hover:shadow-[0_8px_24px_rgba(120,95,45,0.12)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+              >
+                <span className="text-2xl">{icon}</span>
+                <p className="mt-2 text-sm font-bold text-slate-800">{b[locale]}</p>
+                <p className="mt-1 text-[11px] text-slate-500">{action}</p>
+                <p className="mt-3 text-[11px] font-semibold text-amber-700 transition group-hover:translate-x-0.5">
+                  {locale === 'zh' ? '了解这个方法 →' : 'Learn the method →'}
+                </p>
+              </motion.button>
+            )
+          })}
+        </div>
+      </section>
 
       <ThinkingMoveModal
         engine={selectedEngine}
@@ -307,10 +377,12 @@ export default function HomePage() {
         }}
       />
 
-      <footer className="border-t border-line/70 px-4 py-7 text-xs text-slate-500">
+      <footer className="border-t border-line/60 px-4 py-6 text-xs text-slate-500">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-2 text-center sm:flex-row sm:gap-3">
-          <span>{t.footer}</span>
-          <span aria-hidden="true" className="hidden text-line sm:inline">·</span>
+          <span>⛏ {t.footer}</span>
+          <span aria-hidden="true" className="hidden text-line sm:inline">
+            ·
+          </span>
           <GitHubLink locale={locale} placement="footer" />
         </div>
       </footer>
