@@ -16,7 +16,7 @@ async function findAvailablePort() {
 }
 
 const previewPort = await findAvailablePort()
-const previewUrl = `http://127.0.0.1:${previewPort}/ask-the-right-questions/`
+const previewUrl = `http://127.0.0.1:${previewPort}/beikao/`
 const preview = spawn(process.execPath, ['scripts/preview-docs.mjs'], {
   cwd: process.cwd(),
   env: { ...process.env, PORT: String(previewPort) },

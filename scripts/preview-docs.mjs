@@ -4,7 +4,7 @@ import { createServer } from 'node:http'
 import { dirname, extname, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const BASE_PATH = '/ask-the-right-questions'
+const BASE_PATH = '/beikao'
 const DOCS_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'docs')
 const PORT = Number(process.env.PORT ?? 4173)
 
